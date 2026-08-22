@@ -1,0 +1,13 @@
+flowchart TD
+  Trace[Request Trace] --> Model[Model Spans]
+  Trace --> Tool[Tool Spans]
+  Trace --> Approval[Approval Spans]
+  Trace --> Failure[Failure Events]
+  Trace --> Cost[Cost and Latency Metrics]
+  Model --> Replay[Replay UI or Incident Report]
+  Tool --> Replay
+  Approval --> Replay
+  Failure --> Replay
+  Cost --> Replay
+  Replay --> Eval[Add Regression Eval]
+

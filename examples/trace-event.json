@@ -1,0 +1,52 @@
+{
+  "trace_id": "trc_01J9Z7Y6Q2P5W6K3R8N2M4A1BC",
+  "request_id": "req_2026_08_22_000184",
+  "timestamp": "2026-08-22T15:42:18Z",
+  "user": {
+    "user_id": "usr_12345",
+    "tenant_id": "tenant_acme",
+    "roles": ["account-manager"]
+  },
+  "agent": {
+    "agent_id": "agent.enterprise-research.v1",
+    "version": "0.1.0",
+    "risk_level": "medium"
+  },
+  "model_call": {
+    "provider": "example-provider",
+    "model": "frontier-large",
+    "routing_rationale": "Selected for long-context synthesis with medium workflow risk.",
+    "input_tokens": 18422,
+    "output_tokens": 936
+  },
+  "tool_call": {
+    "tool_name": "knowledge.search",
+    "status": "succeeded",
+    "latency_ms": 842,
+    "arguments_redacted": {
+      "query": "customer renewal risk Q3",
+      "data_classes": ["customer-confidential"]
+    }
+  },
+  "latency": {
+    "total_ms": 6914,
+    "model_ms": 4810,
+    "tool_ms": 842
+  },
+  "cost": {
+    "currency": "USD",
+    "model_cost": 0.184,
+    "tool_cost": 0.002,
+    "total_cost": 0.186
+  },
+  "policy_decision": {
+    "decision": "allow",
+    "policy_id": "pol_knowledge_read_customer_confidential",
+    "reason": "User role and tenant matched source ACL."
+  },
+  "failure_classification": {
+    "failure_type": null,
+    "severity": null
+  }
+}
+

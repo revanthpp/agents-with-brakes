@@ -1,0 +1,32 @@
+{
+  "request_id": "apr_01J9Z8B9R4VD4A6N0Y6X2EE6RH",
+  "created_at": "2026-08-22T15:45:03Z",
+  "expires_at": "2026-08-22T16:15:03Z",
+  "agent_id": "agent.crm-assistant.v2",
+  "user_id": "usr_12345",
+  "tenant_id": "tenant_acme",
+  "tool": "crm.update_contact",
+  "proposed_action": {
+    "summary": "Update lifecycle_stage for contact con_789 to renewal_risk.",
+    "arguments_redacted": {
+      "contact_id": "con_789",
+      "lifecycle_stage": "renewal_risk"
+    }
+  },
+  "risk_reason": "The tool mutates customer-confidential CRM data in production.",
+  "approver": {
+    "required_role": "sales-ops-admin",
+    "assigned_to": "usr_67890"
+  },
+  "decision": {
+    "status": "pending",
+    "decided_by": null,
+    "decided_at": null,
+    "comment": null
+  },
+  "audit": {
+    "trace_id": "trc_01J9Z8A6RMX4TR2K6KJPVVMVA1",
+    "policy_id": "pol_crm_update_contact_production"
+  }
+}
+

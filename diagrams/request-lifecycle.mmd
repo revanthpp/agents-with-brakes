@@ -1,0 +1,33 @@
+sequenceDiagram
+  autonumber
+  actor User
+  participant Client as Client/API
+  participant Privacy as Privacy/Safety
+  participant Policy as Policy Engine
+  participant Orch as Agent Orchestrator
+  participant Router as Model Router
+  participant Model as Model Provider
+  participant Gateway as Tool Gateway
+  participant Human as Human Approver
+  participant Obs as Observability/Evals
+
+  User->>Client: Submit request
+  Client->>Client: Resolve identity, tenant, role, environment
+  Client->>Privacy: Redact and inspect prompt
+  Privacy->>Policy: Check request policy
+  Policy-->>Orch: Allowed with constraints
+  Orch->>Router: Request model for task
+  Router-->>Orch: Model choice and rationale
+  Orch->>Model: Call model with scoped context
+  Model-->>Orch: Response or tool proposal
+  Orch->>Gateway: Proposed tool call
+  Gateway->>Policy: Check tool permission and risk
+  alt High-risk action
+    Gateway->>Human: Request approval
+    Human-->>Gateway: Approve or deny
+  end
+  Gateway-->>Orch: Tool result or denial
+  Orch-->>Client: Final response
+  Client-->>User: Response
+  Client->>Obs: Trace, cost, policy, eval, failure events
+

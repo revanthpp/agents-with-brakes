@@ -1,0 +1,13 @@
+flowchart LR
+  Dev[Dev] --> EvalGate[Eval Gate]
+  EvalGate --> Staging[Staging]
+  Staging --> ProdGate[Production Approval]
+  ProdGate --> Prod[Production]
+  Policy[Policy Registry] --> EvalGate
+  Agent[Agent Registry] --> EvalGate
+  Tool[Tool Registry] --> EvalGate
+  Eval[Eval Registry] --> EvalGate
+  Policy --> Prod
+  Agent --> Prod
+  Tool --> Prod
+

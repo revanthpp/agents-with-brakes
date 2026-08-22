@@ -1,0 +1,39 @@
+apiVersion: agents.platform.example/v1
+kind: AgentSpec
+metadata:
+  name: enterprise-research-agent
+  owner: applied-ai-platform
+  version: 0.1.0
+spec:
+  description: Answers enterprise research questions using approved knowledge sources and read-only tools.
+  riskLevel: medium
+  deploymentEnvironment: staging
+  orchestration:
+    pattern: planner-executor-reviewer
+    maxToolIterations: 4
+    maxDelegationDepth: 1
+  identity:
+    agentId: agent.enterprise-research.v1
+    serviceAccount: svc-agent-research-staging
+  allowedModels:
+    - model: frontier-large
+      maxInputTokens: 64000
+      maxOutputTokens: 4000
+    - model: efficient-small
+      maxInputTokens: 16000
+      maxOutputTokens: 2000
+  allowedTools:
+    - knowledge.search
+    - notes.read
+    - browser.sandbox.open
+  requiredEvalSuites:
+    - enterprise-research-regression
+    - prompt-injection-smoke
+    - retrieval-provenance-checks
+  budgets:
+    maxCostPerRequestUsd: 1.25
+    maxLatencyMs: 30000
+  observability:
+    traceLevel: full
+    redactSensitiveFields: true
+

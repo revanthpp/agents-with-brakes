@@ -1,0 +1,18 @@
+flowchart TD
+  A[Agent proposes tool call] --> B[Tool Gateway receives request]
+  B --> C[Validate input schema]
+  C -->|Invalid| D[Reject and emit validation failure]
+  C -->|Valid| E[Policy Engine checks permission]
+  E -->|Denied| F[Reject and audit denial]
+  E -->|Allowed| G[Risk scoring]
+  G -->|Low risk| H[Execute tool]
+  G -->|High risk| I[Create approval request]
+  I --> J{Human decision}
+  J -->|Approved| H
+  J -->|Denied| K[Return denial to orchestrator]
+  H --> L[Record audit log]
+  L --> M[Return tool result]
+  D --> N[Failure management]
+  F --> N
+  K --> N
+

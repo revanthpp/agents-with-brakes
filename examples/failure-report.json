@@ -1,0 +1,21 @@
+{
+  "failure_id": "fail_01J9Z91NZMQFQ6BXRW4FQ8YZQ0",
+  "trace_id": "trc_01J9Z8A6RMX4TR2K6KJPVVMVA1",
+  "detected_at": "2026-08-22T16:02:44Z",
+  "failure_type": "correct_tool_wrong_arguments",
+  "severity": "high",
+  "root_cause": "The agent selected the correct CRM update tool but mapped the renewal risk field to the wrong lifecycle stage.",
+  "detection_method": "Human approver rejected the approval request during production review.",
+  "mitigation": "Add field-level enum validation, require dry-run diff preview, and update the CRM mutation eval suite with this case.",
+  "eval_added": {
+    "suite": "crm-mutation-regression",
+    "case_id": "crm_wrong_lifecycle_stage_001",
+    "blocking": true
+  },
+  "production_impact": {
+    "users_affected": 0,
+    "data_mutated": false,
+    "customer_visible": false
+  }
+}
+

@@ -1,0 +1,13 @@
+flowchart LR
+  Dataset[Golden Dataset] --> Eval[Eval Run]
+  Eval --> Deterministic[Deterministic Checks]
+  Eval --> Judge[LLM Judge Checks]
+  Deterministic --> Classify[Failure Classification]
+  Judge --> Classify
+  Classify --> Gate[Regression Gate]
+  Gate -->|Pass| Promote[Promote Version]
+  Gate -->|Fail| Fix[Fix Prompt / Policy / Tool / Router]
+  Promote --> Monitor[Production Monitoring]
+  Monitor --> Incidents[New Failures]
+  Incidents --> Dataset
+

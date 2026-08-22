@@ -1,0 +1,38 @@
+apiVersion: tools.platform.example/v1
+kind: ToolPolicy
+metadata:
+  toolName: crm.update_contact
+  owner: revenue-systems
+spec:
+  description: Updates customer contact attributes in the CRM.
+  allowedRoles:
+    - account-manager
+    - sales-ops-admin
+  requiredScopes:
+    - crm:contacts:write
+  allowedEnvironments:
+    - staging
+    - production
+  inputSchemaRef: schemas/crm.update_contact.schema.json
+  dataClasses:
+    reads:
+      - customer-confidential
+    writes:
+      - customer-confidential
+  approval:
+    required: true
+    approverRole: sales-ops-admin
+    requiredWhen:
+      - field: lifecycle_stage
+        operation: changes
+      - field: annual_contract_value
+        operation: greater_than
+        value: 10000
+  audit:
+    required: true
+    logArguments: redacted
+    retentionDays: 365
+  runtime:
+    timeoutMs: 5000
+    idempotencyRequired: true
+

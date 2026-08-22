@@ -1,0 +1,16 @@
+flowchart LR
+  User[User or Operator] --> Client[Client / API Layer]
+  Client --> Platform[Agent Platform Runtime]
+  Platform --> Models[Model Providers]
+  Platform --> Gateway[Tool Gateway]
+  Gateway --> Tools[Enterprise Tools]
+  Gateway --> MCP[MCP Connectors]
+  Tools --> Systems[Systems of Record]
+  MCP --> Local[Local Workspaces]
+  Platform --> Knowledge[Knowledge and Memory Layer]
+  Knowledge --> Stores[Enterprise Knowledge Stores]
+  Platform --> Obs[Observability Store]
+  Platform --> Eval[Evaluation Store]
+  Admin[Admin Control Plane] --> Registry[Agent / Tool / Policy / Eval Registries]
+  Registry --> Platform
+
